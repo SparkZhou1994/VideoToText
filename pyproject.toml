@@ -2,9 +2,9 @@
 name = "v2t"
 version = "0.1.0"
 description = "Local video-to-text CLI (Whisper, CPU int8)"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
-    "faster-whisper>=1.0.0",
+    "faster-whisper>=1.0.0,<2.0",
     "tqdm>=4.66.0",
 ]
 
@@ -26,4 +26,4 @@ packages = ["src/v2t"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra -q"
+addopts = "-ra -q --strict-markers --strict-config"
