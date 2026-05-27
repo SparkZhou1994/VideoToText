@@ -56,3 +56,19 @@ def test_extract_audio_raises_when_ffmpeg_fails(monkeypatch, tmp_path):
     src.write_bytes(b"x")
     with pytest.raises(RuntimeError, match="ffmpeg"):
         extract_audio(src, tmp_path / "out.wav")
+
+
+from v2t.audio import probe_duration
+
+
+def test_probe_duration_parses_ffprobe_output(monkeypatch, tmp_path):
+    def fake_run(cmd, **kwargs):
+        assert cmd[0] == "ffprobe"
+        return subprocess.CompletedProcess(cmd, 0, b"12.345\n", b"")
+
+    monkeypatch.setattr("shutil.which", lambda name: f"/fake/{name}")
+    monkeypatch.setattr("subprocess.run", fake_run)
+
+    f = tmp_path / "v.mp4"
+    f.write_bytes(b"x")
+    assert probe_duration(f) == pytest.approx(12.345)
