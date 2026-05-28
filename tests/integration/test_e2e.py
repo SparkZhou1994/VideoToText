@@ -19,7 +19,7 @@ def test_end_to_end(name, expected_lang, fixture_dir: Path, tmp_path, capsys):
     srt = tmp_path / src.with_suffix(".srt").name
     txt = tmp_path / src.with_suffix(".txt").name
     assert srt.exists() and srt.stat().st_size > 0
-    assert txt.exists() and srt.stat().st_size > 0
+    assert txt.exists() and txt.stat().st_size > 0
     content = srt.read_text(encoding="utf-8")
     assert "-->" in content
     out = capsys.readouterr().out
