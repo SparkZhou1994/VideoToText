@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+import tempfile
 from pathlib import Path
 
+from v2t.audio import ensure_ffmpeg_available, extract_audio, probe_duration
 from v2t.config import (
     ALLOWED_COMPUTE_TYPES,
     ALLOWED_DEVICES,
@@ -19,6 +21,9 @@ from v2t.config import (
     DEFAULT_MODEL,
     SUPPORTED_VIDEO_SUFFIXES,
 )
+from v2t.errors import V2TError, VideoNotFoundError
+from v2t.formats import write_srt, write_txt
+from v2t.transcribe import transcribe
 
 
 def build_parser() -> argparse.ArgumentParser:
