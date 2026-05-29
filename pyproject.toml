@@ -6,6 +6,8 @@ requires-python = ">=3.12"
 dependencies = [
     "faster-whisper>=1.0.0,<2.0",
     "tqdm>=4.66.0",
+    "pykakasi>=2.0",
+    "opencc>=0.1.0",
 ]
 
 [project.scripts]
